@@ -1,0 +1,48 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script src="script.js"></script>
+    <title>Epic Games</title>
+</head>
+<body>
+    <div id="menuDiv">
+        <div id="hatterDiv">
+            <img src="Images/Logo_White.png" alt="Logo" draggable="false" id="logo">
+        
+            <button onclick="window.location.href='index.html?page=Store'; menuValtozas('profile')" class="menuButton">
+                <img src="Images/StoreIcon.png" alt="Store" class="menuIcon" draggable="false">
+                <p class="menuText">Store</p>
+            </button>
+
+            <button onclick="window.location.href='library.html?page=Library'; menuValtozas('profile')" class="menuButton">
+                <img src="Images/LibraryIcon.png" alt="Library" class="menuIcon" draggable="false">
+                <p class="menuText">Library</p>
+            </button>
+
+            <button class="menuButton" id="profileButton" style="background-color: #525255;">
+                <img src="Images/profileIcon_left.png" draggable="false" alt="icon" id="profile_left" style="transform: rotate(-30deg); margin-left: 5%; filter: brightness(100) saturate(100%) contrast(100%);">
+                <img src="Images/profileIcon_right.png" draggable="false" alt="icon" id="profile_right" style="transform: rotate(30deg);  margin-left: 64%; filter: brightness(100) saturate(100%) contrast(100%);">
+                <p style="opacity: 1; font-size: 1.2vw; margin-left: 25%; margin-top: -25%;  filter: brightness(100) saturate(100%) contrast(100%);">Nagy Dániel</p>
+            </button>
+        </div>
+    </div>
+    <div id="profileDiv">
+        <div id="profileBackground">
+            <img src="Images/Boy.png" alt="Avatar" id="avatar" draggable="false" onclick="avatarCsere()">
+            <div id="profileText">
+                <p>Username:</p><h2>Nagy Dániel</h2><br>
+                <p>Tag:</p><h2>4ITM</h2><br>
+                <p>Balance:</p><h2 id="balance">0</h2><br><br>
+                <h2 id="profileTitle">Statistics:</h2><br><br>
+                <p>Collected Games:</p><h2 id="collected">0</h2><br>
+                <p>Items In Cart</p><h2 id="cartItems">0</h2><br>
+                <p>Total Spent on Games</p><h2 id="spentMoney">0</h2>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

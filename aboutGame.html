@@ -1,0 +1,56 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script src="script.js"></script>
+    <title>Epic Games</title>
+</head>
+<body>
+    <div id="menuDiv">
+        <div id="hatterDiv">
+            <img src="Images/Logo_White.png" alt="Logo" draggable="false" id="logo">
+        
+            <button onclick="window.location.href='index.html?page=Store'; menuValtozas('index')" class="menuButton" style="background-color: #525255;">
+                <img src="Images/StoreIcon.png" alt="Store" class="menuIcon" draggable="false" style="transform: rotate(360deg); filter: brightness(100) saturate(100%) contrast(100%);">
+                <p class="menuText" style="margin-left: 15%; color: white;">Store</p>
+            </button>
+
+            <button class="menuButton" onclick="window.location.href='library.html?page=Library'; menuValtozas('index')" class="menuButton" >
+                <img src="Images/LibraryIcon.png" alt="Library" class="menuIcon" draggable="false" >
+                <p class="menuText">Library</p>
+            </button>
+
+            <button onclick="window.location.href='profile.html?page=Account'; menuValtozas('index')" class="menuButton" id="profileButton">
+                <img src="Images/profileIcon_left.png" alt="icon" id="profile_left">
+                <img src="Images/profileIcon_right.png" alt="icon" id="profile_right">
+                <p class="menuText">Nagy Dániel</p>
+            </button>
+        </div>
+    </div>
+    <div id="gameDiv">
+        <div id="titleDiv"><h1 id="game_title"></h1></div>
+        
+        <div id="gameDiv_l">
+            <iframe id="game_trailer" width="560" height="315" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <p id="game_info"></p>
+        </div>
+        <div id="gameDiv_r">
+            <button onclick="vasarlas(this.id)" id="buy">Buy Now</button>
+            <button onclick="kosarba()" id="toCart">Add To Cart</button>
+            <div id="BefizetoDiv">
+                <h1>Games and Apps Summary</h1>
+                <h2>Price</h2><h3 id="befizetoAr">$0</h3>
+                <h2>Taxes</h2><h3 id="befizetoAdo">$0</h3>
+                <hr><br>
+                <h2>Subtotal</h2><h3 id="befizetoOsszeg">$0</h3>
+                <h2>Available Funds</h2><h3 id="jelenlegiPenz">$0</h3>
+                <h2>Remaining Funds</h2><h3 id="vasarlasUtaniPenz">$0</h3>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

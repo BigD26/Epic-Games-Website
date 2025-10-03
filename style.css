@@ -1,0 +1,505 @@
+:root { /*Globális változók*/
+    --hatterSzin: #101014;
+    --hatterSzin_Vilagosabb: #525255;
+    --betuSzin: #DDDDDE;
+    --cimSzin: white;
+    --globalTransition: 0.7s;
+    --kartyaWidth: 17%;
+    --gombSzin: #3B338A;
+}
+
+* {
+    margin: 0;
+    color: var(--betuSzin);
+    font-family: 'Montserrat';
+    font-size: 1.5vw; /*Oldal átméretezésekor a szövegek is méreteződjenek*/
+    user-select: none;
+}
+body {
+    background-color: var(--hatterSzin);
+}
+::-webkit-scrollbar {
+    width: 10px;
+    background-color: var(--hatterSzin_Vilagosabb);
+}
+
+/*Menu*/
+#logo{
+    width: 25%;
+    margin-left: 37.5%;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    user-select: none;
+    transition: var(--globalTransition);
+}
+
+
+
+/*Border animáció*/
+@property --szog {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+#menuDiv {
+    width: 15%;
+    height: 95%;
+    position: fixed;
+    background-color: var(--hatterSzin);
+    margin-left: 1%;
+    margin-top: 0.8%;
+    border-radius: 20px;
+    padding: 0.5%;
+}
+#hatterDiv {
+    width: 98%;
+    height: 98%;
+    position: absolute;
+    background-color: var(--hatterSzin);
+    border-radius: 20px;
+    z-index: 5;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    padding: 2%;
+}
+#menuDiv::after, #menuDiv::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--szog), red, orange, yellow, green, darkgreen, blue, darkblue, magenta, red);
+    z-index: -1;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    pointer-events: none;
+}
+#menuDiv:hover::after, #menuDiv:hover::before {
+    opacity: 1;
+    z-index: -1;
+    animation: forgas 4s linear infinite;
+    filter: blur(10px);
+}
+
+@keyframes forgas {
+    from {
+        --szog: 0deg;
+    }
+    to {
+        --szog: 360deg;
+    }
+}
+
+
+
+.menuButton {
+    background-color: var(--hatterSzin);
+    border: none;
+    width: 100%;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    height: 80px;
+    transition: var(--globalTransition);
+}
+.menuButton:hover {
+    background-color: var(--hatterSzin_Vilagosabb);
+    transition: var(--globalTransition);
+}
+.menuButton img {
+    width: 13%;
+    float: left;
+    margin-left: 20%;
+}
+.menuButton:hover img {
+    filter: brightness(100) saturate(100%) contrast(100%); /*Ikon kifehérítése*/
+    transition: var(--globalTransition);
+    transform: rotate(360deg);
+}
+#profileButton {
+    margin-top: 90%;
+}
+#profileButton p {
+    opacity: 0;
+    font-size: 0;
+    margin-left: 50%;
+    margin-top: -5%;
+}
+#profileButton:hover  p {
+    opacity: 1;
+    font-size: 1.2vw;
+    margin-left: 25%;
+    margin-top: -25%;
+}
+#profile_left {
+    margin-left: 37%;
+    transition: var(--globalTransition);
+}
+#profile_right {
+    margin-left: -0.15px;
+    transition: var(--globalTransition);
+}
+.menuButton:hover #profile_left {
+    margin-left: 5%;
+    transition: var(--globalTransition);
+    transform: rotate(-30deg);
+}
+.menuButton:hover #profile_right {
+    margin-left: 64%;
+    transition: var(--globalTransition);
+    transform: rotate(30deg);
+}
+.menuButton p {
+    float: left;
+    margin-left: 10%;
+    transition: var(--globalTransition);
+}
+.menuButton:hover p {
+    color: white;
+    margin-left: 15%;
+    transition: var(--globalTransition);
+}
+
+
+/*Main Div*/
+#mainDiv, #gameDiv, #cartDiv {
+    width: 79%;
+    margin-left: 20%;
+    margin-top: 5%;
+    position: absolute;
+}
+#cartDiv {
+    width: 69%;
+}
+.game_type {
+    font-size: 1vw;
+    margin-top: 10px;
+}
+.game_name {
+    font-size: 1.2vw;
+    color: var(--cimSzin);
+    font-weight: bold;
+    margin-top: 8px;
+}
+.game_price {
+    font-size: 1.1vw;
+    margin-top: 20px;
+}
+
+
+/*Kártya animáció*/
+.card_border {
+    width: var(--kartyaWidth);
+    height: 350px;
+    padding: 5px;
+    border-radius: 10px;
+    background-color: var(--hatterSzin);
+    position: relative;
+    float: left;
+    margin-left: 8%;
+    margin-bottom: 50px;
+}
+.first_card {
+    margin-left: 0;
+}
+.card_border::after, .card_border::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    height: 350px;
+    width: 100%;
+    background-image: conic-gradient(from var(--szog), red, orange, yellow, green, darkgreen, blue, darkblue, magenta, red);
+    z-index: -2;
+    border-radius: 10px;
+    opacity: 0; 
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    pointer-events: none;
+}
+.card_border:hover::after, .card_border:hover::before {
+    opacity: 1;
+    animation: forgas 4s linear infinite;
+    filter: blur(10px);
+}
+
+
+.game_card {
+    width: 99%;
+    height: 39vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform-origin: center bottom;
+    transition: var(--globalTransition);
+    border: var(--betuSzin) 2px solid;
+    border-radius: 10px;
+    position: relative; 
+    overflow: hidden;
+}
+.card_border:hover .game_card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to bottom, transparent 46%, rgba(12, 13, 19, 0.5) 68%, rgba(12, 13, 19) 97%);
+    pointer-events: none;
+    transition: var(--globalTransition);
+}
+.card_border:hover .game_card {
+    transition: var(--globalTransition);
+    transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+    box-shadow: 0px 35px 32px -8px rgba(0, 0, 0, 0.75);
+    border-color: var(--hatterSzin_Vilagosabb);
+}
+
+.character {
+    height: 21.5vw;
+    position: absolute;
+    margin-top: -18vw;
+    opacity: 0;
+    transition: var(--globalTransition);
+    pointer-events: none;
+}
+.card_border:hover .character {
+    opacity: 1;
+    transform: translate3d(0%, -15%, -100px);
+    transition: var(--globalTransition);
+}
+.downloadIcon {
+    width: 15%;
+    height: auto;
+    float: right;
+    margin-top: -13%;
+    transition: 0.3s;
+    padding: 1%;
+    position: relative;
+    z-index: 1;
+}
+.downloadIcon:hover {
+    margin-top: -12%;
+    transition: 0.3s;
+}
+
+
+
+/*About Game Div*/
+#titleDiv {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    background-image: linear-gradient(to top,
+    rgba(15, 15, 19, 0.1) 0.5%,
+    rgba(15, 15, 19, 0.2) 1%,
+    rgba(15, 15, 19, 0.5) 2%,
+    rgba(15, 15, 19, 1) 5%,
+    var(--hatterSzin) 30% );
+}
+#titleDiv h1 {
+    text-decoration: underline  var(--hatterSzin_Vilagosabb) solid;
+    margin-bottom: 32px;
+    font-size: 2.5vw;
+    font-weight: 1000px;
+    margin-top: 50px;
+}
+#gameDiv iframe {
+    width: 80%;
+    height: 28.25vw;
+    margin-bottom: 50px;
+    border-radius: 20px;
+}
+#gameDiv_l p {
+    width: 80%;
+    margin-bottom: 50px;
+}
+
+#gameDiv_l {
+    width: 80%;
+    float: left;
+    margin-top: 5%;
+}
+#gameDiv_r {
+    position: fixed;
+    width: 20%;
+    height: 200px;
+    right: 0;
+    bottom: 0;
+    margin-right: 30px;
+    margin-bottom: 1%;
+}
+#buy, #toCart {
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: var(--hatterSzin_Vilagosabb);
+    border-radius: 20px;
+    border: none;
+    transition: var(--globalTransition);
+    line-height: 50px;
+    color: white;
+}
+#buy:hover {
+    transition: var(--globalTransition);
+    background-color: var(--gombSzin);
+}
+#game_typeID {
+    font-size: 1.3vw;
+    margin-bottom: 8%;
+}
+#game_priceID {
+    font-size: 1.8vw;
+    margin-bottom: 3%;
+    text-align: center;
+}
+
+
+/*Cart Div*/
+.levetelGomb {
+    width: 55%;
+    margin-top: -12.5%;
+    margin-left: 10%;
+    background-color: var(--hatterSzin_Vilagosabb);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: var(--globalTransition);
+    float: right;
+}
+.levetelGomb:hover {
+    width: 65%;
+    background-color: #bf0000;
+    transition: var(--globalTransition);
+}
+#befizetoDiv {
+    position: fixed;
+    top: 0;
+    right: 0;
+    margin-right: 30px;
+    margin-top: 5%;
+    width: 21%;
+}
+#befizetoDiv h1 {
+    color: var(--cimSzin);
+    text-decoration: underline  var(--hatterSzin_Vilagosabb) solid;
+    margin-bottom: 50px;
+    text-align: center;
+}
+#befizetoDiv h2 {
+    float: left;
+    margin-bottom: 20px;
+    margin-left: 2.5%;
+    width: 50%;
+    font-size: 1.24vw;
+    font-weight: normal;
+}
+#befizetoDiv h3 {
+    float: right;
+    text-align: right;
+    margin-bottom: 20px;
+    width: 45%;
+    margin-right: 2.5%;
+    font-size: 1.4vw;
+    font-weight: bold;
+}
+#befizetoDiv button {
+    width: 100%;
+    background-color: var(--hatterSzin_Vilagosabb);
+    border: none;
+    margin-top: 30px;
+    border-radius: 20px;
+    height: 50px;
+    line-height: 50px;
+    transition: var(--globalTransition);
+    color: white;
+}
+#toCartC:hover {
+    background-color: var(--gombSzin);
+    transition: var(--globalTransition);
+}
+#toCart:hover {
+    background-color: #3B338A;
+    transition: var(--globalTransition);
+}
+#befizetoDiv hr {
+    width: 90%;
+    margin-left: 5%;
+}
+
+
+/*Profile*/
+#profileDiv {
+    width: 44%;
+    height: 250px;
+    padding: 25px;
+    border-radius: 20px;
+    position: fixed;
+    margin-left: 28%;
+    margin-top: 120px;
+}
+#avatar {
+    height: 82%;
+    transition: var(--globalTransition);
+    float: left;
+    margin-right: 50px;
+    margin-left: 50px;
+    margin-top: 3%;
+}
+#profileDiv p {
+    font-size: 1.3vw;
+    float: left;
+    margin-right: 50px;
+    margin-bottom: 3px;
+}
+#profileDiv h2 {
+    font-size: 1.5vw;
+    float: right;
+}
+#profileText {
+    width: 55%;
+    float: left;
+    height: 90%;
+    margin-top: 5%;
+    margin-right: 10px;
+}
+#profileDiv #profileTitle {
+    text-align: center;
+    float: left;
+    text-decoration: underline  var(--hatterSzin_Vilagosabb) solid;
+}
+
+#profileDiv::after, #profileDiv::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    height: 101%;
+    width: 101%;
+    background-image: conic-gradient(from var(--szog), red, orange, yellow, green, darkgreen, blue, darkblue, magenta, red);
+    z-index: -1;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    pointer-events: none;
+    opacity: 1;
+    animation: forgas 4s linear infinite;
+    filter: blur(15px);
+}
+#profileBackground {
+    width: 98%;
+    height: 98%;
+    position: absolute;
+    background-color: var(--hatterSzin);
+    border-radius: 20px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    padding: 2%;
+}

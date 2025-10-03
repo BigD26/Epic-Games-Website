@@ -1,0 +1,37 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <script src="script.js"></script>
+    <title>Epic Games</title>
+</head>
+<body>
+    <div id="menuDiv">
+        <div id="hatterDiv">
+            <img src="Images/Logo_White.png" alt="Logo" draggable="false" id="logo">
+        
+            <button class="menuButton" disabled style="background-color: #525255;">
+                <img src="Images/StoreIcon.png" alt="Store" class="menuIcon" draggable="false" style="transform: rotate(360deg); filter: brightness(100) saturate(100%) contrast(100%);">
+                <p class="menuText" style="margin-left: 15%; color: white;">Store</p>
+            </button>
+
+            <button onclick="window.location.href='library.html?page=Library'; menuValtozas('index')" class="menuButton">
+                <img src="Images/LibraryIcon.png" alt="Library" class="menuIcon" draggable="false">
+                <p class="menuText">Library</p>
+            </button>
+
+            <button onclick="window.location.href='profile.html?page=Account'; menuValtozas('index')" class="menuButton" id="profileButton">
+                <img src="Images/profileIcon_left.png" alt="icon" id="profile_left" draggable="false">
+                <img src="Images/profileIcon_right.png" alt="icon" id="profile_right" draggable="false">
+                <p class="menuText">Nagy Dániel</p>
+            </button>
+        </div>
+        
+    </div>
+    <!--Main div, ahol a kártyák helyezkednek el-->
+    <div id="mainDiv"></div> 
+</body>
+</html>
